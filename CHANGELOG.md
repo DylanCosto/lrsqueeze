@@ -3,6 +3,13 @@
 Notable changes to lrsqueeze (called lrslim up to 0.2.1). The format is based on
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## 0.9.2 - 2026-12-11
+
+- Build the GitHub downloads and the registry package from one revision using
+  pasta-hts from crates.io.
+- Explain irreversible compression and the limits of verification in the quick
+  start. Documentation links now work from the downloaded archive.
+
 ## 0.9.1 - 2026-11-20
 
 The first release on crates.io: `cargo install --locked lrsqueeze`.

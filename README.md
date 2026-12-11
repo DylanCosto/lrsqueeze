@@ -40,7 +40,7 @@ silicon) on the [releases page](https://github.com/DylanCosto/lrsqueeze/releases
 source, with Rust 1.91 or newer and no C compiler:
 
 ```sh
-cargo install --locked lrsqueeze --version 0.9.1
+cargo install --locked lrsqueeze --version 0.9.2
 lrsqueeze --version
 ```
 
