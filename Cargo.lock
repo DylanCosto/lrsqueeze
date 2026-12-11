@@ -396,12 +396,12 @@ checksum = "32a66949e030da00e8c7d4434b251670a91556f4144941d37452769c25d58a53"
 
 [[package]]
 name = "lrsqueeze"
-version = "0.9.0"
+version = "0.9.1"
 dependencies = [
  "anyhow",
  "clap",
  "flate2",
- "pasta",
+ "pasta-hts",
  "serde",
  "tempfile",
  "toml",
@@ -435,9 +435,10 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "384b8ab6d37215f3c5301a95a4accb5d64aa607f1fcb26a11b5303878451b4fe"
 
 [[package]]
-name = "pasta"
+name = "pasta-hts"
 version = "0.9.1"
-source = "git+https://github.com/DylanCosto/pasta?rev=4ccbbb42d664acf7b5cc19495f95d0a3261dc13e#4ccbbb42d664acf7b5cc19495f95d0a3261dc13e"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "2541f038e6ae5fabccaea1288cfac3854ab3dbd7c9deaf018d3cfd4a57d266b8"
 dependencies = [
  "bit-vec",
  "bitflags",

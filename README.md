@@ -10,7 +10,7 @@ Rust binary with no C dependencies, built on [pasta](https://github.com/DylanCos
 ## At a glance
 
 Measured on four whole genomes against GIAB v4.2.1
-([validation](docs/validation-wgs.md), [raw tables](benchmarks/README.md)):
+([validation](https://github.com/DylanCosto/lrsqueeze/blob/main/docs/validation-wgs.md), [raw tables](https://github.com/DylanCosto/lrsqueeze/blob/main/benchmarks/README.md)):
 
 | | Default | `--max` |
 |---|---|---|
@@ -22,9 +22,14 @@ Measured on four whole genomes against GIAB v4.2.1
 
 ## Quick start
 
+**Compression is irreversible.** Keep the original if you need exact recovery.
+Verification checks the archive against the chosen policy. It cannot recover
+discarded information. Keep an independent backup until you have confirmed that
+the archive meets your retention requirements.
+
 ```sh
 lrsqueeze pack -T GRCh38.fa -o sample.cram sample.bam      # make the archive
-lrsqueeze verify -T GRCh38.fa sample.bam sample.cram       # check every record before deleting the BAM
+lrsqueeze verify -T GRCh38.fa sample.bam sample.cram       # check the archive against the policy
 samtools view -T GRCh38.fa sample.cram | head               # read it like any CRAM
 ```
 
@@ -35,10 +40,13 @@ silicon) on the [releases page](https://github.com/DylanCosto/lrsqueeze/releases
 source, with Rust 1.91 or newer and no C compiler:
 
 ```sh
-cargo install --locked --git https://github.com/DylanCosto/lrsqueeze
+cargo install --locked lrsqueeze --version 0.9.1
+lrsqueeze --version
 ```
 
-or `cargo install --locked --path .` in a checkout.
+For a local checkout, use `cargo install --locked --path .`. The GitHub v0.9.0 build
+pins pasta to a Git commit. The [crates.io v0.9.1 package](https://crates.io/crates/lrsqueeze/0.9.1)
+uses pasta-hts from the registry. Record the build you used when comparing archives.
 
 ## Usage
 
@@ -47,7 +55,7 @@ lrsqueeze pack -T GRCh38.fa -o sample.cram sample.bam          # default
 lrsqueeze pack -T GRCh38.fa --max -o sample.cram sample.bam    # smaller files
 lrsqueeze pack -T GRCh38.fa -o sample.lossy.bam sample.bam     # BAM output
 lrsqueeze pack -T GRCh38.fa --methylation cpg-only -o sample.cram sample.bam   # opt-in, see below
-lrsqueeze verify -T GRCh38.fa sample.bam sample.cram           # before deleting sample.bam
+lrsqueeze verify -T GRCh38.fa sample.bam sample.cram           # check the archive against the policy
 lrsqueeze pack -T GRCh38.fa -o sample.lossy.cram sample.cram   # CRAM input
 ```
 
@@ -129,7 +137,7 @@ does: with `minimap2 -ax map-ont`, all 141,939 alignment records of the ONT chr2
 identical before and after packing, apart from the qualities. Its BAM is therefore what packing
 the aligned BAM with the read-based rule gives. Measured that way on ONT HAC chr1–6 with Clair3, the read-based rule changed F1 as the reference-based default
 does: SNP −0.001 pp, indel −0.084 pp (−0.454 pp without protection). On ONT SUP HG003 it matched
-the default within ±0.003 pp ([benchmarks](benchmarks/README.md#summary-fastq)).
+the default within ±0.003 pp ([benchmarks](https://github.com/DylanCosto/lrsqueeze/blob/main/benchmarks/README.md#summary-fastq)).
 
 ## Changes
 
@@ -161,14 +169,14 @@ The homopolymer rule:
 
 Non-CpG methylation (and with `cpg-only`, 6mA) is lost, so do not use these for Fiber-seq or
 non-CpG methylation work. Measurements are in
-[docs/methylation-options.md](docs/methylation-options.md). In a policy file, set
+[docs/methylation-options.md](https://github.com/DylanCosto/lrsqueeze/blob/main/docs/methylation-options.md). In a policy file, set
 `[modifications] calls = "cpg-only"`.
 
 **Opt-in: `--keep-ml`.** Keeps every `ML` probability exactly, instead of in 16 levels. Use it
 when methylation will be called at a fixed threshold that is not a multiple of 1/16, such as
 modkit's `--filter-threshold` or a threshold estimated on the original BAM. At such thresholds
 the 16-level archives shift some sites by 20 pp or more (see
-[docs/validation-wgs.md](docs/validation-wgs.md#methylation-cpg-genome-wide)). It costs about 7%
+[docs/validation-wgs.md](https://github.com/DylanCosto/lrsqueeze/blob/main/docs/validation-wgs.md#methylation-cpg-genome-wide)). It costs about 7%
 on PacBio Revio. In a policy file, remove `ml_levels`.
 
 **Never changed (with the default methylation setting):** read names, flags, alignments, sequence, the `MM` tag, the read-level
@@ -188,8 +196,8 @@ Measured on whole genomes against GIAB v4.2.1:
 - PacBio HG002 HiFi (39 GB)
 
 Calls were made with Clair3, Sniffles2, and modkit/pb-CpG-tools equivalents (via lrpipe). Changes
-are in F1, in percentage points. Details are in [docs/validation-wgs.md](docs/validation-wgs.md),
-and the raw results in [benchmarks/](benchmarks/).
+are in F1, in percentage points. Details are in [docs/validation-wgs.md](https://github.com/DylanCosto/lrsqueeze/blob/main/docs/validation-wgs.md),
+and the raw results in [benchmarks/](https://github.com/DylanCosto/lrsqueeze/tree/main/benchmarks/).
 
 | | Default | `--max` |
 |---|---|---|
@@ -245,9 +253,9 @@ themselves, which only CRAM stores as differences from the reference.
 `--methylation cpg-only` halves that genome's archive, with genome-wide CpG pileups
 byte-identical.
 
-The accuracy and methylation studies are in [docs/research-report.md](docs/research-report.md),
-the read-filter and reader checks in [docs/usability.md](docs/usability.md), and the
-whole-genome validation in [docs/validation-wgs.md](docs/validation-wgs.md).
+The accuracy and methylation studies are in [docs/research-report.md](https://github.com/DylanCosto/lrsqueeze/blob/main/docs/research-report.md),
+the read-filter and reader checks in [docs/usability.md](https://github.com/DylanCosto/lrsqueeze/blob/main/docs/usability.md), and the
+whole-genome validation in [docs/validation-wgs.md](https://github.com/DylanCosto/lrsqueeze/blob/main/docs/validation-wgs.md).
 
 ## Verification
 
@@ -292,14 +300,14 @@ python -I scripts/oracle/verify.py in.bam out.cram ref.fa --qual mean-phred --ml
 
 ## Documentation
 
-- [docs/validation-wgs.md](docs/validation-wgs.md): the whole-genome validation (small variants,
+- [docs/validation-wgs.md](https://github.com/DylanCosto/lrsqueeze/blob/main/docs/validation-wgs.md): the whole-genome validation (small variants,
   structural variants, methylation, sizes, a 19-genome clinical cohort).
-- [benchmarks/](benchmarks/README.md): the raw tables behind it.
-- [docs/usability.md](docs/usability.md): read filters, readers and tools.
-- [docs/methylation-options.md](docs/methylation-options.md): the `--methylation` options,
+- [benchmarks/](https://github.com/DylanCosto/lrsqueeze/blob/main/benchmarks/README.md): the raw tables behind it.
+- [docs/usability.md](https://github.com/DylanCosto/lrsqueeze/blob/main/docs/usability.md): read filters, readers and tools.
+- [docs/methylation-options.md](https://github.com/DylanCosto/lrsqueeze/blob/main/docs/methylation-options.md): the `--methylation` options,
   measured.
-- [docs/research-report.md](docs/research-report.md): the study the presets come from.
-- [scripts/](scripts/README.md): the validation scripts and the independent oracle.
+- [docs/research-report.md](https://github.com/DylanCosto/lrsqueeze/blob/main/docs/research-report.md): the study the presets come from.
+- [scripts/](https://github.com/DylanCosto/lrsqueeze/blob/main/scripts/README.md): the validation scripts and the independent oracle.
 - [CHANGELOG.md](CHANGELOG.md).
 
 ## License
