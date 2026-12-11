@@ -3,6 +3,18 @@
 Notable changes to lrsqueeze (called lrslim up to 0.2.1). The format is based on
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## 0.9.1 - 2026-11-20
+
+The first release on crates.io: `cargo install --locked lrsqueeze`.
+
+### Changed
+
+- pasta comes from crates.io, as pasta-hts 0.9.1, instead of a git commit. It adds pasta's
+  robustness fixes for corrupt or unusual input: BAM records and indexes are checked before they
+  are read, reads without a sequence or with degenerate CIGARs no longer stop the pileup, and
+  HTSlib's `d` tag type and `CG:B:i` long CIGARs are read. CRAM output drops the `CG` tag that
+  holds a long CIGAR in BAM, as HTSlib does, since CRAM stores the full CIGAR itself.
+
 ## 0.9.0 - 2026-11-11
 
 The first public release, as lrsqueeze. Versions jump from 0.2.1 to 0.9.0.
